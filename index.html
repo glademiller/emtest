@@ -1,16 +1,35 @@
 <!doctype html>
 <html>
-    <head><link rel="modulepreload" href="/randomtest-d9fc10065e3842bd.js" crossorigin="anonymous" integrity="sha384-QEIbe6kqeWwL+3/KZpi2n4yq5AFQv5osYQUGKyqUDPyNcquDpGXPnQvMdojHPx8d"><link rel="preload" href="/randomtest-d9fc10065e3842bd_bg.wasm" crossorigin="anonymous" integrity="sha384-bQlxwRTvAMY3GDXOkca9Knxxh4dJbvuCLyRVrhgeMSiczChlyl0MXwt6DyQhueHm" as="fetch" type="application/wasm"></head>
+    <head>
+        <link
+            rel="modulepreload"
+            href="/emtest/randomtest-d9fc10065e3842bd.js"
+            crossorigin="anonymous"
+            integrity="sha384-QEIbe6kqeWwL+3/KZpi2n4yq5AFQv5osYQUGKyqUDPyNcquDpGXPnQvMdojHPx8d"
+        />
+        <link
+            rel="preload"
+            href="/emtest/randomtest-d9fc10065e3842bd_bg.wasm"
+            crossorigin="anonymous"
+            integrity="sha384-bQlxwRTvAMY3GDXOkca9Knxxh4dJbvuCLyRVrhgeMSiczChlyl0MXwt6DyQhueHm"
+            as="fetch"
+            type="application/wasm"
+        />
+    </head>
     <body>
-<script type="module">
-import init, * as bindings from '/randomtest-d9fc10065e3842bd.js';
-const wasm = await init({ module_or_path: '/randomtest-d9fc10065e3842bd_bg.wasm' });
+        <script type="module">
+            import init, * as bindings from "/emtest/randomtest-d9fc10065e3842bd.js";
+            const wasm = await init({
+                module_or_path: "/emtest/randomtest-d9fc10065e3842bd_bg.wasm",
+            });
 
+            window.wasmBindings = bindings;
 
-window.wasmBindings = bindings;
-
-
-dispatchEvent(new CustomEvent("TrunkApplicationStarted", {detail: {wasm}}));
-
-</script></body>
+            dispatchEvent(
+                new CustomEvent("TrunkApplicationStarted", {
+                    detail: { wasm },
+                }),
+            );
+        </script>
+    </body>
 </html>
